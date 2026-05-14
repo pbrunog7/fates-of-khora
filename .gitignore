@@ -1,0 +1,95 @@
+# ========================================
+# PYTHON
+# ========================================
+
+# Ambientes virtuais (cada pessoa cria o seu próprio)
+venv/
+env/
+ENV/
+.venv
+
+# Arquivos compilados do Python (gerados automaticamente)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribuição / Builds
+build/
+dist/
+*.egg-info/
+
+# ========================================
+# BANCO DE DADOS
+# ========================================
+
+# SQLite databases (cada pessoa cria seu próprio banco local)
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# ========================================
+# SEGURANÇA
+# ========================================
+
+# Variáveis de ambiente com senhas/chaves
+.env
+.env.local
+.env.*.local
+
+# ========================================
+# IDEs e Editores
+# ========================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# ========================================
+# SISTEMA OPERACIONAL
+# ========================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Linux
+*~
+
+# ========================================
+# NODE/REACT (Frontend)
+# ========================================
+
+# Dependências do Node (recriadas com npm install)
+node_modules/
+
+# Build do React (gerado automaticamente)
+build/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================================
+# OUTROS
+# ========================================
+
+# Logs gerais
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Flask Session
+flask_session/

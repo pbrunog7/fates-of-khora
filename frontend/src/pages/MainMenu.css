@@ -1,0 +1,304 @@
+.main-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-sm);
+    background-size: 400% 400%;
+    background: linear-gradient(
+        45deg,
+        #1a1a2e 0%,
+        #bd4c1c 25%,
+        #4B0082 50%,
+        #bd4c1c 75%,
+        #1a1a2e 100%
+    );
+    animation: gradientShift 15s ease infinite, fadeInUp 4s ease 2s both;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.main-menu.fade-out {
+    opacity: 0;
+}
+
+/* Sobreposição da imagem de fundo */
+.main-menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: url('../assets/title-background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    z-index: 0;
+}
+
+/* Partículas */
+.particles-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: var(--z-base);
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    background: radial-gradient(circle, var(--color-gold) 0%, rgba(212, 175, 55, 0.8) 50%, transparent 100%);
+    border-radius: var(--border-radius-circle);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+    animation: floatUp 5s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) translateX(calc(-50px + 100px * sin(var(--random, 0.5))));
+        opacity: 0;
+    }
+}
+
+.particle:nth-child(3n) {
+    animation-timing-function: ease-in-out;
+}
+
+.particle:nth-child(5n) {
+    animation-duration: 4s;
+}
+
+.particle:nth-child(7n) {
+    animation-duration: 6s;
+}
+
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 80px;
+    padding: var(--spacing-2xl);
+    position: relative;
+    z-index: var(--z-panel-middle);
+}
+
+.menu-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    animation: fadeInDown 1s ease 4.5s both;
+}
+
+.menu-icon {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(212, 175, 55, 1));
+    }
+}
+
+.game-title-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.6));
+    animation: fadeInDown 1s ease 3s both;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: -50px 0 var(--spacing-lg) 0;
+}
+
+.welcome-message {
+    margin: 0;
+    text-align: center;
+    font-size: var(--font-base);
+    color: var(--color-gold-light);
+    text-shadow: var(--shadow-gold);
+}
+
+/* Container dos botões de usuário */
+.user-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+/* Botão Alterar Senha */
+.change-password-button {
+    padding: var(--spacing-sm) 20px;
+    font-family: var(--font-primary);
+    font-size: var(--font-sm);
+    color: var(--color-gold);
+    background-color: var(--color-gold-alpha);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.change-password-button:hover:not(:disabled) {
+    background-color: var(--color-gold);
+    color: var(--bg-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.change-password-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.logout-button {
+    padding: var(--spacing-sm) 25px;
+    font-family: var(--font-primary);
+    font-size: var(--font-sm);
+    color: var(--text-primary);
+    background-color: rgba(85, 85, 85, 0.8);
+    border: var(--border-width) solid var(--text-secondary);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.logout-button:hover:not(:disabled) {
+    background-color: var(--color-gray-medium);
+    border-color: #aaa;
+    transform: translateY(-2px);
+}
+
+.logout-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    width: 100%;
+    max-width: 300px;
+    animation: fadeInUp 1s ease 6.5s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-button {
+    padding: var(--spacing-lg);
+    font-family: var(--font-primary);
+    font-size: var(--font-base);
+    color: var(--color-gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background-color: var(--bg-dark-transparent);
+    border: var(--border-width-thick) solid var(--color-gold);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.menu-button.button-disabled {
+    pointer-events: none;
+    cursor: default;
+}
+
+.menu-button:hover:not(:disabled) {
+    color: var(--color-black);
+    background-color: var(--color-gold);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.menu-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.login-button {
+    color: var(--color-gold);
+    background-color: var(--color-gold-alpha);
+    border-color: var(--color-gold);
+}
+
+.start-button:hover:not(:disabled) {
+    animation: pulse 2s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translateY(-5px) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.05);
+    }
+}
+
+.login-button:hover:not(:disabled) {
+    color: var(--color-black);
+    background-color: var(--color-gold);
+}

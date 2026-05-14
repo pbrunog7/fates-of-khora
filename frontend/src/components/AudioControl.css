@@ -1,0 +1,41 @@
+.audio-control-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: var(--z-audio-control);
+    background-color: var(--bg-dark-transparent);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--border-radius-circle);
+    font-size: var(--font-base);
+    cursor: pointer;
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-sm);
+    animation: slideInFromRight 0.5s ease 1s both;    
+}
+
+.audio-control-btn:hover {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold-light);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px var(--color-gold-alpha);
+}
+
+.audio-control-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

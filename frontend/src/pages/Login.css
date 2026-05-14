@@ -1,0 +1,153 @@
+/**
+ * Login.css - Modal de login/registro
+ * Importa base de overlay.css
+ */
+
+@import '../styles/overlay.css';
+
+.login-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-modal);
+    animation: overlayFadeIn var(--transition-normal) ease;
+}
+
+.login-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 600px;
+    padding: var(--spacing-2xl);
+    background-color: var(--bg-dark);
+    border: var(--border-width-thick) solid var(--color-gold);
+    border-radius: var(--border-radius-md);
+    position: relative;
+    animation: modalSlideUp var(--transition-normal) ease;
+}
+
+.close-button {
+    font-size: var(--font-xl);
+    color: var(--color-gold);
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: none;
+    border: none;
+    position: absolute;
+    cursor: pointer;
+    transition: color var(--transition-normal) ease;
+}
+
+.close-button:hover {
+    color: var(--color-gold-light);
+}
+
+.login-modal h2 {
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-gold);
+    text-align: center;
+}
+
+.character-counter {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-xs);
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+/* Formulário */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--font-base);
+    color: var(--color-gold);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    background-color: var(--bg-medium);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--border-radius-sm);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-gold-light);
+    box-shadow: 0 0 10px var(--color-gold-alpha);
+}
+
+.form-group input:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+}
+
+.error-message {
+    margin: var(--spacing-md) 0;
+    font-size: 1.4rem;
+    color: var(--color-error);
+    text-align: center;
+}
+
+.submit-button {
+    width: 400px;
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-md);
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    color: var(--color-black);
+    background-color: var(--color-gold);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: var(--color-gold-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.submit-button:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+}
+
+.toggle-mode-button {
+    width: 400px;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    color: var(--color-gold);
+    background: none;
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.toggle-mode-button:hover:not(:disabled) {
+    background-color: var(--color-gold-alpha);
+}
+
+.toggle-mode-button:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+}

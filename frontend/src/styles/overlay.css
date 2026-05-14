@@ -1,0 +1,83 @@
+/**
+ * overlay.css - Estilos compartilhados para overlays/modais
+ * Base para ConfirmModal, Login, e outros overlays
+ */
+
+.overlay-base {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: var(--z-modal);
+    animation: overlayFadeIn var(--transition-normal) ease;
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-base {
+    padding: var(--spacing-xl);
+    position: relative;
+    background-color: var(--bg-dark);
+    border: var(--border-width-thick) solid var(--color-gold);
+    border-radius: var(--border-radius-md);
+    animation: modalSlideUp var(--transition-normal) ease;
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close-button {
+    position: absolute;
+    padding: var(--spacing-xs);
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    font-size: var(--font-xl);
+    line-height: 1;
+    color: var(--color-gold);
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: color var(--transition-normal) ease;
+}
+
+.modal-close-button:hover {
+    color: var(--color-gold-light);
+}
+
+.modal-title {
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-gold);
+    text-align: center;
+}
+
+.modal-text {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    text-align: center;
+    line-height: 1.6;
+}
+
+.modal-text strong {
+    color: var(--color-gold-light);
+}

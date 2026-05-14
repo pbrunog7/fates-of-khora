@@ -1,0 +1,74 @@
+.left-panel {
+    width: 17%;
+    padding: var(--spacing-lg);
+    background-color: var(--bg-dark-transparent);
+    border: var(--border-style);
+    border-radius: var(--border-radius-sm);
+    flex-shrink: 0;
+    z-index: var(--z-panel-front);
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-base);
+    text-align: right;
+}
+
+/* Estados das abas */
+.tab-item {
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.tab-disabled {
+    color: var(--color-gray-dark);
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+}
+
+.tab-item:not(.tab-disabled):hover {
+    color: var(--color-gold-light);
+    border-left: var(--border-style);
+    background-color: var(--color-gold-alpha);
+    transform: translateX(5px);
+}
+
+.tab-active {
+    color: var(--color-gold-light);
+    border-left: var(--border-width-thick) solid var(--color-gold);
+    background-color: var(--color-gold-alpha);
+}
+
+.tab-filled {
+    color: var(--color-gold-light);
+    border-left: var(--border-width-thick) solid var(--color-gold);
+    background-color: rgba(175, 76, 76, 0.3);
+}
+
+.finalize-button {
+    width: 100%;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-md);
+    font-family: var(--font-primary);
+    font-size: var(--font-sm);
+    color: var(--color-black);
+    background-color: var(--color-gold);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.finalize-button:hover {
+    background-color: var(--color-gold-light);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
